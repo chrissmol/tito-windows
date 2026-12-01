@@ -25,6 +25,8 @@ public partial class App {
   Action<string,Action> add=(label,run)=>list.Add(new KeyValuePair<string,Action>(label,run));
   Match m;
   if((m=Regex.Match(t,@"^(?:foco|focus)(?:\s+(\d{1,3}))?$",RegexOptions.IgnoreCase)).Success){int min=m.Groups[1].Success?Math.Max(1,Math.Min(MaxFocusMin,Int32.Parse(m.Groups[1].Value))):25;add("Iniciar foco de "+min+" min",()=>CmdFocus(min));}
+  if((m=Regex.Match(t,@"^timer\s+(\d{1,3})$",RegexOptions.IgnoreCase)).Success){int min=Math.Max(1,Int32.Parse(m.Groups[1].Value));add("Timer de "+min+" min (a central avisa no fim)",()=>PonteTimer(min));}
+  if(Regex.IsMatch(t,@"^(?:parar|cancelar)\s+timer$",RegexOptions.IgnoreCase))add("Parar o timer",PonteTimerParar);
   if(Regex.IsMatch(t,@"^(?:parar|pausar|pause)\s+foco$",RegexOptions.IgnoreCase))add("Pausar o foco",CmdPauseFocus);
   if((m=Regex.Match(t,@"^(?:nota|anotar)\s+(.+)$",RegexOptions.IgnoreCase)).Success){string note=m.Groups[1].Value;add("Anotar: "+note,()=>{try{AddNote(note);CmdDone();}catch(Exception ex){MessageBox.Show(ex.Message,"Tito");}});}
   // Mesmo entendimento de datas da agenda e do Robo: "lembrar amanhã 9h dentista", "agenda 25/11 18h30 jantar".
