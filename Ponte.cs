@@ -30,8 +30,8 @@ public partial class App {
   var t=new Thread(()=>{while(ponteSrv!=null&&ponteSrv.IsListening){HttpListenerContext cx;try{cx=ponteSrv.GetContext();}catch{break;}
    int code=200;try{
     if(cx.Request.Headers["X-Chave"]!=ponteKey)code=401;
-    else{var c=cx.Request.QueryString["c"];
-     if(c=="foco")Application.Current.Dispatcher.BeginInvoke(new Action(()=>{if(!running||onBreak){onBreak=false;CmdFocus(25);}}));
+    else{var c=cx.Request.QueryString["c"];var mq=cx.Request.QueryString["m"];
+     if(c=="foco")Application.Current.Dispatcher.BeginInvoke(new Action(()=>{if(!running||onBreak){onBreak=false;int m;CmdFocus(int.TryParse(mq,out m)?Math.Max(5,Math.Min(MaxFocusMin,m)):25);}}));
      else if(c=="pausar")Application.Current.Dispatcher.BeginInvoke(new Action(()=>CmdPauseFocus()));
      else code=400;}
    }catch{code=500;}
