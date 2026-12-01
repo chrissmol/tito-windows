@@ -52,6 +52,8 @@ Builds are stored under `Versions/`. `Tito.exe` is a stable launcher that reads 
 
 **Claude Code:** use the Claude panel to copy a command that starts a Claude session with generated hooks. Existing global settings and approval decisions are preserved. The hook stores event names, tool names and file basenames locally.
 
+**Central (optional):** if `Dados\ponte.txt` exists (line 1: central address such as `http://127.0.0.1:8080`, line 2: its key), Tito acts as the PC agent and posts events to `/tito/evento` on the central: focus start/end/stop, break start, reminders, upcoming agenda items and Claude Code task end/attention. Also sleep/wake, unlock, CPU/RAM alerts and game start/end. The central only sends back short capsule events (tablet battery, connection lost/back, sleep/wake), polled every 2 s; it has no Tito screen.
+
 **Robo:** runs a local AI by itself. On first use it downloads the llama.cpp engine (~25 MB) and a model (1.1 or 2.1 GB) into `Dados\motor`, verified by SHA-256; chats stay on `127.0.0.1`. Ollama, if running, is offered as an alternative. Details and Smart App Control notes: [docs/MOTOR_IA.md](docs/MOTOR_IA.md).
 
 ## Privacy and uninstall
