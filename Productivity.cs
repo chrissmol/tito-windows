@@ -71,7 +71,7 @@ public partial class App {
   try{
    if(!Clipboard.ContainsText()||Clipboard.ContainsData("ExcludeClipboardContentFromMonitorProcessing")||FromPasswordManager())return;
    string text=Clipboard.GetText();if(String.IsNullOrWhiteSpace(text)||text==lastClip||text.Length>2000)return;
-   curiousUntil=DateTime.UtcNow.AddMilliseconds(1500);lastClip=text;clipItems.Remove(text);clipItems.Insert(0,text);if(clipItems.Count>15)clipItems.RemoveAt(15);if(page=="clipboard")Switch("clipboard");
+   curiousUntil=DateTime.UtcNow.AddMilliseconds(1500);lastClip=text;PonteClip(text);clipItems.Remove(text);clipItems.Insert(0,text);if(clipItems.Count>15)clipItems.RemoveAt(15);if(page=="clipboard")Switch("clipboard");
   }catch{}
  }
  static StackPanel Panel(string title,out ScrollViewer scroll,Button action=null){

@@ -33,6 +33,7 @@ public partial class App {
       else if(t=="pc_off")PonteShow("Central sem conexão",Theme.Warn);
       else if(t=="pc_on")PonteShow("Central voltou",Theme.Ok);
       else if(t=="ok")PonteConfirma(ev.ContainsKey("k")?Convert.ToString(ev["k"]):"");
+      else if(t=="ponte")PonteShow("Chegou do "+(st=="mac"?"Mac":"Windows")+(ev.ContainsKey("k")&&Convert.ToString(ev["k"])=="arq"?": arquivo":""),Theme.Ok);
       else if(t=="cmd")PonteCmd(ev.ContainsKey("c")?Convert.ToString(ev["c"]):"");
       else if(t=="modo"&&DateTime.UtcNow>ponteModoIgnora)PonteShow(st=="dormir"?"Central dormindo":"Central acordou",Theme.Ok);}
      ponteCen=id;}catch{}};
@@ -74,6 +75,11 @@ public partial class App {
    d[focusDay]=m;var lim=DateTime.Now.AddDays(-8).ToString("yyyy-MM-dd");var o=new List<string>();foreach(var k in d)if(String.CompareOrdinal(k.Key,lim)>=0)o.Add(k.Key+"|"+k.Value);File.WriteAllLines(f,o.ToArray());}catch{}}
  static int PonteFocoSemana(){int sum=0;try{var f=Path.Combine(dataDir,"ponte-foco.txt");if(!File.Exists(f))return 0;var now=DateTime.Now;string mon=now.Date.AddDays(-(((int)now.DayOfWeek+6)%7)).ToString("yyyy-MM-dd");
    foreach(var s in File.ReadAllLines(f)){var p=s.Split('|');int v;if(p.Length==2&&String.CompareOrdinal(p[0],mon)>=0&&Int32.TryParse(p[1],out v))sum+=v;}}catch{}return sum;}
+ // Ponte Windows-Mac: só manda o texto copiado se existir Dados\ponte-clip.txt (opt-in). Gerenciador de senhas e pausa já foram filtrados em ClipboardTick.
+ static void PonteClip(string text){
+  if(ponteUrl==null||!File.Exists(Path.Combine(dataDir,"ponte-clip.txt")))return;
+  try{var c=new WebClient();c.Encoding=System.Text.Encoding.UTF8;c.UploadStringAsync(new Uri(ponteUrl+"/ponte/clip?k="+Uri.EscapeDataString(ponteKey)),"POST",text);}catch{}
+ }
  static string Js(string s){return "\""+(s??"").Replace("\\","\\\\").Replace("\"","\\\"").Replace("\r"," ").Replace("\n"," ")+"\"";}
  static void PonteEvento(string t,string extra){
   if(ponteUrl==null)return;
