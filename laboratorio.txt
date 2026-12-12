@@ -1,0 +1,4 @@
+LABORATORIO: TUDO OK Â· 2026-12-12 00:22
+OK    Telas, lembretes, notas, foco, temas, olhos - PASS: six panels, timer start/pause, media command, hook config, mascot 128x34, switcher disabled, fullscreen rectangle classification. 2026-12-12T00:22:49.4809007Z
+OK    Abrir, fechar, esconder, voltar - PASS: native tool-window style, expand/collapse, hidden resident loop, restore, interrupted transition. 2026-12-12T00:22:53.6678592Z
+Fotos: Dados\laboratorio-telas.png (telas e temas) e Dados\laboratorio-olhos.png (olhares)
